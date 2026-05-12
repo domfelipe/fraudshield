@@ -7,6 +7,8 @@ from fraudshield.api.health import router as health_router
 from fraudshield.api.auth import router as auth_router
 from fraudshield.api.alerts import router as alerts_router
 from fraudshield.api.transactions import router as transactions_router
+from fraudshield.api.rules import router as rules_router
+from fraudshield.api.dashboard import router as dashboard_router
 import structlog
 
 logger = structlog.get_logger()
@@ -40,6 +42,8 @@ def create_app() -> FastAPI:
     app.include_router(auth_router)
     app.include_router(alerts_router)
     app.include_router(transactions_router)
+    app.include_router(rules_router)
+    app.include_router(dashboard_router)
 
     return app
 
